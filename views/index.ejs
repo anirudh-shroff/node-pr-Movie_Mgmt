@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Collection</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<main class="container">
+  <header class="page-header">
+    <h1>Movie Collection</h1>
+    <a href="/movies/add" class="btn-primary">+ Add Movie</a>
+  </header>
+
+  <% if (movies.length === 0) { %>
+    <div class="empty">
+      <p>No movies added yet.</p>
+      <p>Start by adding your first movie to the collection!</p>
+    </div>
+  <% } %>
+
+  <% if (movies.length > 0) { %>
+    <section class="movie-grid">
+      <% movies.forEach(movie => { %>
+        <article class="movie-card">
+          <div class="poster">
+            <img src="<%= movie.poster %>" alt="<%= movie.name %>" />
+          </div>
+          <div class="movie-info">
+            <h2><%= movie.name %></h2>
+            <p class="genre"><%= movie.genre %></p>
+            <span class="year"><%= movie.releaseYear %></span>
+          </div>
+          <div class="movie-actions">
+            <a href="/movies/edit/<%= movie._id %>" class="btn-edit">Edit</a>
+            <form action="/movies/delete/<%= movie._id %>" method="get" style="flex: 1;">
+              <button class="btn-delete" style="width: 100%;">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </section>
+  <% } %>
+</main>
+</body>
+</html>
